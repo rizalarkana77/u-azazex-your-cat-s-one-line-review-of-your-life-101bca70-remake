@@ -1,28 +1,19 @@
-#!/usr/bin/env python3
-"""Your Cat's One-Line Review (remake): write the cat's verdict."""
-import os
-from pathlib import Path
+"""Staff appraisal from the resident cat, remake entry."""
+import os as _os
+from pathlib import Path as _P
 
-ENTRY = (
-    "He pays my rent, works late, and his girlfriend stays only "
-    "because she brings treats. Staff training is nearly complete."
-)
+LINE = "He pays my rent, works late, and his girlfriend stays only because she brings treats. Staff training is nearly complete."
+LIMIT = 199
 
 
-def main() -> None:
-    chars = len(ENTRY)
-    if not 1 <= chars <= 199:
-        raise ValueError(f"entry must be 1-199 characters, got {chars}")
-    if "\n" in ENTRY or ENTRY.strip() != ENTRY:
-        raise ValueError("entry must be one trimmed line")
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    payload = (ENTRY + "\n").encode("utf-8")
-    if payload.decode("utf-8").count("\n") != 1:
-        raise ValueError("entry.txt must hold exactly one line")
-    (out_dir / "entry.txt").write_bytes(payload)
-    print(f"wrote entry.txt ({chars} characters)")
+def emit():
+    assert 0 < len(LINE) <= LIMIT, "line outside the character gate"
+    assert LINE.strip() == LINE and chr(10) not in LINE, "not one trimmed line"
+    folder = _P(_os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(LINE + chr(10), encoding="utf-8")
+    print("wrote", target.name, "with", len(LINE), "characters")
 
 
-if __name__ == "__main__":
-    main()
+emit()
